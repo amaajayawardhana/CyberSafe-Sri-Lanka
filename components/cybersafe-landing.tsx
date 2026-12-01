@@ -2,8 +2,9 @@
 
 import { useEffect, useRef, useState } from 'react'
 import type { LucideIcon } from 'lucide-react'
-import { Activity, ArrowRight, ArrowUp, BookOpen, CheckCircle2, Compass, Eye, Globe2, Landmark, LockKeyhole, MessageSquare, Phone, RotateCcw, ShieldAlert, ShieldCheck, Target, X } from 'lucide-react'
+import { Activity, ArrowRight, ArrowUp, BookOpen, CheckCircle2, Circle, Compass, Eye, EyeOff, Globe2, Landmark, LockKeyhole, MessageSquare, Phone, RotateCcw, ShieldAlert, ShieldCheck, Target, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { checkPassword, LEVEL_LABELS, RULE_LABELS, type RuleKey, type StrengthLevel } from '@/lib/password-strength'
 
 const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000'
 
@@ -187,7 +188,46 @@ function Reveal({ children, className = '', delay = 0 }: { children: React.React
 
 /* ---------- Page ---------- */
 
+const METER_COLORS: Record<StrengthLevel, string> = { empty: '#e6dcdf', weak: '#d64532', fair: '#e8a33a', good: '#4aa38f', strong: '#1f7a5c' }
+const RULE_ORDER: RuleKey[] = ['length', 'lower', 'upper', 'number', 'symbol', 'common', 'personal']
+
+// Password input with a show/hide eye button. On signup it also shows a live strength meter and the rule checklist.
+function PasswordField({ label, placeholder, className, signup, name, email, si, value, onValueChange }: {
+  label: string; placeholder: string; className: string; signup: boolean; name: string; email: string; si: boolean
+  value: string; onValueChange: (value: string) => void
+}) {
+  const [visible, setVisible] = useState(false)
+  const check = checkPassword(value, name, email)
+  const t = (en: string, sinhala: string) => (si ? sinhala : en)
+  const lang = si ? 'si' : 'en'
+  const inputId = 'auth-password'
+  return (
+    <div className="flex flex-col gap-2 text-xs font-semibold text-[#3d2a30]">
+      <label htmlFor={inputId}>{label}</label>
+      <div className="relative">
+        <input id={inputId} required name="password" type={visible ? 'text' : 'password'} value={value} onChange={(event) => onValueChange(event.target.value)} placeholder={placeholder} autoComplete={signup ? 'new-password' : 'current-password'} aria-describedby={signup ? 'password-help' : undefined} className={`${className} w-full pr-11`} />
+        <button type="button" onClick={() => setVisible((current) => !current)} aria-label={visible ? t('Hide password', 'මුරපදය සඟවන්න') : t('Show password', 'මුරපදය පෙන්වන්න')} aria-pressed={visible} title={visible ? t('Hide password', 'මුරපදය සඟවන්න') : t('Show password', 'මුරපදය පෙන්වන්න')} className="absolute right-1.5 top-1/2 flex size-8 -translate-y-1/2 items-center justify-center rounded-md text-[#7a1633] hover:bg-[#faf0f2] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7a1633]/30">
+          {visible ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+        </button>
+      </div>
+      {signup && <div id="password-help" className="rounded-lg bg-[#faf5f6] p-3 font-normal">
+        <div className="flex items-center gap-2" aria-live="polite">
+          <div className="flex flex-1 gap-1" aria-hidden="true">{[1, 2, 3, 4].map((step) => <span key={step} className="h-1.5 flex-1 rounded-full transition-colors" style={{ background: check.score >= step ? METER_COLORS[check.level] : METER_COLORS.empty }} />)}</div>
+          <span className="w-20 text-right text-[11px] font-bold" style={{ color: METER_COLORS[check.level] }}>{value ? `${t('Strength', 'ශක්තිය')}: ${LEVEL_LABELS[check.level][lang]}` : ''}</span>
+        </div>
+        <ul className="mt-2 grid gap-1 sm:grid-cols-2">{RULE_ORDER.map((key) => {
+          const met = value.length > 0 && check.rules[key]
+          return <li key={key} className={`flex items-center gap-1.5 text-[11px] leading-4 ${met ? 'text-[#1f7a5c]' : 'text-[#8a757b]'}`}>{met ? <CheckCircle2 className="size-3.5 shrink-0" /> : <Circle className="size-3.5 shrink-0" />}<span>{RULE_LABELS[key][lang]}</span></li>
+        })}</ul>
+        <p className="mt-2 text-[10px] leading-4 text-[#8a757b]">{t('Tip: a few random words with numbers and symbols is easy to remember and hard to guess. Never reuse a password from another account.', 'ඉඟිය: ඉලක්කම් සහ සංකේත සහිත අහඹු වචන කිහිපයක් මතක තබාගැනීමට පහසු අතර අනුමාන කිරීමට අපහසුය. වෙනත් ගිණුමක මුරපදයක් නැවත භාවිත නොකරන්න.')}</p>
+      </div>}
+    </div>
+  )
+}
+
 export function CyberSafeLanding({ onLogin }: { onLogin: () => void }) {
+  const DEMO_PASSWORD = 'LearnSafe123!'
+  const [draft, setDraft] = useState({ name: '', email: '', password: DEMO_PASSWORD }) // login form starts with the demo account
   const [authOpen, setAuthOpen] = useState(false)
   const [authMode, setAuthMode] = useState<'login' | 'signup'>('login')
   const [authError, setAuthError] = useState('')
@@ -225,17 +265,29 @@ export function CyberSafeLanding({ onLogin }: { onLogin: () => void }) {
   const nextCard = () => { setIdx((i) => i + 1); setPicked(null) }
   const restart = () => { setIdx(0); setPicked(null); setScore(0) }
 
-  const openAuth = (mode: 'login' | 'signup') => { setAuthMode(mode); setAuthError(''); setAuthOpen(true) }
+  const switchMode = (mode: 'login' | 'signup') => {
+    setAuthMode(mode)
+    setAuthError('')
+    setDraft({ name: '', email: mode === 'login' ? 'demo@cybersafe.lk' : '', password: mode === 'login' ? DEMO_PASSWORD : '' })
+  }
+  const openAuth = (mode: 'login' | 'signup') => { switchMode(mode); setAuthOpen(true) }
   const enterDemo = () => { setAuthOpen(false); setAuthError(''); onLogin() }
 
   const submitAuth = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     setAuthError('')
     setAuthLoading(true)
-    const form = new FormData(event.currentTarget)
+    if (authMode === 'signup') {
+      const check = checkPassword(draft.password, draft.name, draft.email)
+      if (!check.valid) {
+        setAuthError(`${t('Please choose a stronger password.', 'කරුණාකර වඩා ශක්තිමත් මුරපදයක් තෝරන්න.')} ${check.firstProblem ? `${t('Missing', 'අඩුපාඩුව')}: ${RULE_LABELS[check.firstProblem][si ? 'si' : 'en']}` : ''}`)
+        setAuthLoading(false)
+        return
+      }
+    }
     const payload = authMode === 'signup'
-      ? { name: String(form.get('name') || ''), email: String(form.get('email') || ''), password: String(form.get('password') || '') }
-      : { email: String(form.get('email') || ''), password: String(form.get('password') || '') }
+      ? { name: draft.name, email: draft.email, password: draft.password }
+      : { email: draft.email, password: draft.password }
     try {
       const response = await fetch(`${API}/api/${authMode}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
       const result = await response.json()
@@ -344,7 +396,6 @@ export function CyberSafeLanding({ onLogin }: { onLogin: () => void }) {
           </div>
           <div className="flex items-center gap-2">
             <button onClick={() => setLanguage(si ? 'EN' : 'සිං')} className="rounded-md border border-white/25 px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/10" aria-label="Change language">{si ? 'English' : 'සිංහල'}</button>
-            <Button onClick={enterDemo} variant="ghost" className="hidden px-3 text-white/80 hover:bg-white/10 hover:text-white sm:inline-flex">{t('Preview dashboard', 'උපකරණ පුවරුව බලන්න')}</Button>
             <Button onClick={() => openAuth('login')} className="rounded-md bg-[#e3b04b] px-5 font-semibold text-[#2a0c14] hover:bg-[#f2c466]">{t('Log in', 'ඇතුල් වන්න')}</Button>
           </div>
         </div>
@@ -361,8 +412,8 @@ export function CyberSafeLanding({ onLogin }: { onLogin: () => void }) {
               <Button onClick={() => openAuth('signup')} size="lg" className="h-[52px] rounded-md bg-[#7a1633] px-7 text-base font-semibold text-white hover:bg-[#5e0f2a]">{t('Start learning free', 'නොමිලේ ඉගෙනීම අරඹන්න')} <ArrowRight data-icon="inline-end" /></Button>
               <a href="#try" className="inline-flex h-[52px] items-center justify-center rounded-md border border-[#7a1633]/40 px-7 text-base font-semibold text-[#7a1633] transition-colors hover:bg-[#7a1633]/10">{t('Try the simulation', 'අනුකරණය උත්සාහ කරන්න')}</a>
             </div>
-            <div className="lk-rise mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-white/15 pt-6" style={{ animationDelay: '.65s' }}>
-              {[['06', t('Learning paths', 'ඉගෙනුම් මාර්ග')], ['02', t('Sinhala & English', 'සිංහල සහ ඉංග්‍රීසි')], [t('Free', 'නොමිලේ'), t('To get started', 'ආරම්භයට')]].map(([n, l]) => <div key={l}><p className="lk-display text-3xl font-semibold text-[#f2c466]">{n}</p><p className="mt-1 text-xs leading-5 text-white/65">{l}</p></div>)}
+            <div className="lk-rise mt-12  grid max-w-lg grid-cols-3 gap-6 border-t border-white/15 pt-6" style={{ animationDelay: '.65s' }}>
+              {[['06', t('Learning paths', 'ඉගෙනුම් මාර්ග')], ['02', t('Sinhala & English', 'සිංහල සහ ඉංග්‍රීසි')], [t('Free', 'නොමිලේ'), t('To get started', 'ආරම්භයට')]].map(([n, l]) => <div key={l}><p className="lk-display text-3xl font-semibold text-[#f2c466]">{n}</p><p className="mt-1 text-xs leading-5 text-black/65">{l}</p></div>)}
             </div>
             {greeting && <p className="lk-rise mt-8 text-sm text-white/45" style={{ animationDelay: '.8s' }}>ආයුබෝවන් · {greeting}</p>}
           </div>
@@ -549,13 +600,13 @@ export function CyberSafeLanding({ onLogin }: { onLogin: () => void }) {
         <h2 id="login-title" className="lk-display mt-5 text-2xl font-semibold text-[#1c1115]">{authMode === 'login' ? t('Welcome back', 'නැවත සාදරයෙන් පිළිගනිමු') : t('Start learning safely', 'ආරක්ෂිතව ඉගෙනීම අරඹන්න')}</h2>
         <p className="mt-2 text-sm leading-6 text-[#6b5a60]">{authMode === 'login' ? t('Continue your journey toward safer digital habits.', 'ආරක්ෂිත ඩිජිටල් පුරුදු කරා ඔබේ ගමන දිගටම කරගෙන යන්න.') : t('Create your free CyberSafe account and begin your first lesson.', 'ඔබේ නොමිලේ CyberSafe ගිණුම සාදා පළමු පාඩම අරඹන්න.')}</p>
         <form onSubmit={submitAuth} className="mt-6 flex flex-col gap-4">
-          {authMode === 'signup' && <label className="flex flex-col gap-2 text-xs font-semibold text-[#3d2a30]">{t('Your name', 'ඔබේ නම')}<input required name="name" type="text" placeholder="Nimal Perera" className={field} /></label>}
-          <label className="flex flex-col gap-2 text-xs font-semibold text-[#3d2a30]">{t('Email address', 'ඊමේල් ලිපිනය')}<input required name="email" type="email" defaultValue={authMode === 'login' ? 'demo@cybersafe.lk' : undefined} placeholder="you@example.com" className={field} /></label>
-          <label className="flex flex-col gap-2 text-xs font-semibold text-[#3d2a30]">{t('Password', 'මුරපදය')}<input required name="password" type="password" defaultValue={authMode === 'login' ? 'LearnSafe123!' : undefined} placeholder={t('Enter your password', 'ඔබේ මුරපදය ඇතුළත් කරන්න')} className={field} /></label>
+          {authMode === 'signup' && <label className="flex flex-col gap-2 text-xs font-semibold text-[#3d2a30]">{t('Your name', 'ඔබේ නම')}<input required name="name" type="text" value={draft.name} onChange={(event) => setDraft((current) => ({ ...current, name: event.target.value }))} autoComplete="name" placeholder="Nimal Perera" className={field} /></label>}
+          <label className="flex flex-col gap-2 text-xs font-semibold text-[#3d2a30]">{t('Email address', 'ඊමේල් ලිපිනය')}<input required name="email" type="email" value={draft.email} onChange={(event) => setDraft((current) => ({ ...current, email: event.target.value }))} autoComplete="email" placeholder="you@example.com" className={field} /></label>
+          <PasswordField label={t('Password', 'මුරපදය')} placeholder={authMode === 'signup' ? t('Create a strong password', 'ශක්තිමත් මුරපදයක් සාදන්න') : t('Enter your password', 'ඔබේ මුරපදය ඇතුළත් කරන්න')} className={field} signup={authMode === 'signup'} name={draft.name} email={draft.email} si={si} value={draft.password} onValueChange={(password) => setDraft((current) => ({ ...current, password }))} />
           {authError && <p role="alert" className="rounded-lg bg-[#fde3df] px-3 py-2 text-xs font-semibold text-[#a3342a]">{authError}</p>}
           <Button type="submit" disabled={authLoading} className="mt-2 h-11 rounded-md bg-[#7a1633] font-semibold text-white hover:bg-[#5e0f2a]">{authLoading ? t('Connecting...', 'සම්බන්ධ වෙමින්...') : authMode === 'login' ? t('Log in', 'ඇතුල් වන්න') : t('Create account', 'ගිණුම සාදන්න')} <ArrowRight data-icon="inline-end" /></Button>
         </form>
-        <p className="mt-5 text-center text-xs text-[#6b5a60]">{authMode === 'login' ? t('New to CyberSafe?', 'CyberSafe වලට අලුත්ද?') : t('Already have an account?', 'දැනටමත් ගිණුමක් තිබේද?')} <button type="button" onClick={() => { setAuthMode(authMode === 'login' ? 'signup' : 'login'); setAuthError('') }} className="font-semibold text-[#7a1633] underline underline-offset-2">{authMode === 'login' ? t('Create a free account', 'නොමිලේ ගිණුමක් සාදන්න') : t('Log in instead', 'ඒ වෙනුවට ඇතුල් වන්න')}</button></p>
+        <p className="mt-5 text-center text-xs text-[#6b5a60]">{authMode === 'login' ? t('New to CyberSafe?', 'CyberSafe වලට අලුත්ද?') : t('Already have an account?', 'දැනටමත් ගිණුමක් තිබේද?')} <button type="button" onClick={() => switchMode(authMode === 'login' ? 'signup' : 'login')} className="font-semibold text-[#7a1633] underline underline-offset-2">{authMode === 'login' ? t('Create a free account', 'නොමිලේ ගිණුමක් සාදන්න') : t('Log in instead', 'ඒ වෙනුවට ඇතුල් වන්න')}</button></p>
       </div></div>}
     </main>
   )

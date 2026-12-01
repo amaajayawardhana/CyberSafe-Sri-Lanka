@@ -1,6 +1,680 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap');
+@import 'tailwindcss';
+@import 'tw-animate-css';
 
-@import "tailwindcss";
+@custom-variant dark (&:is(.dark *));
 
-body {
-  margin: 0;
+@theme inline {
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
+
+:root {
+  color-scheme: light;
+  --background: oklch(0.978 0.005 67.8);
+  --foreground: oklch(0.194 0.020 355.5);
+  --card: oklch(1.000 0.000 89.9);
+  --card-foreground: oklch(0.194 0.020 355.5);
+  --popover: oklch(1.000 0.000 89.9);
+  --popover-foreground: oklch(0.194 0.020 355.5);
+  --primary: oklch(0.384 0.134 9.9);
+  --primary-foreground: oklch(0.978 0.005 67.8);
+  --secondary: oklch(0.934 0.019 1.4);
+  --secondary-foreground: oklch(0.384 0.134 9.9);
+  --muted: oklch(0.951 0.010 2.0);
+  --muted-foreground: oklch(0.486 0.024 354.8);
+  --accent: oklch(0.934 0.019 1.4);
+  --accent-foreground: oklch(0.384 0.134 9.9);
+  --destructive: oklch(0.514 0.167 32.0);
+  --border: oklch(0.903 0.012 357.0);
+  --input: oklch(0.903 0.012 357.0);
+  --ring: oklch(0.384 0.134 9.9);
+  --chart-1: oklch(0.384 0.134 9.9);
+  --chart-2: oklch(0.785 0.131 81.7);
+  --chart-3: oklch(0.591 0.091 186.4);
+  --chart-4: oklch(0.512 0.135 250.3);
+  --chart-5: oklch(0.479 0.122 342.3);
+  --sidebar: oklch(0.384 0.134 9.9);
+  --sidebar-foreground: oklch(0.978 0.005 67.8);
+  --sidebar-primary: oklch(0.785 0.131 81.7);
+  --sidebar-primary-foreground: oklch(0.207 0.051 6.0);
+  --sidebar-accent: oklch(0.321 0.112 6.3);
+  --sidebar-accent-foreground: oklch(0.978 0.005 67.8);
+  --sidebar-border: oklch(0.468 0.149 7.5);
+  --sidebar-ring: oklch(0.785 0.131 81.7);
+  --radius: 0.625rem;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.158 0.028 342.9);
+  --foreground: oklch(0.945 0.015 1.6);
+  --card: oklch(0.204 0.035 350.8);
+  --card-foreground: oklch(0.945 0.015 1.6);
+  --popover: oklch(0.204 0.035 350.8);
+  --popover-foreground: oklch(0.945 0.015 1.6);
+  --primary: oklch(0.785 0.131 81.7);
+  --primary-foreground: oklch(0.207 0.051 6.0);
+  --secondary: oklch(0.263 0.056 1.1);
+  --secondary-foreground: oklch(0.945 0.015 1.6);
+  --muted: oklch(0.234 0.041 356.9);
+  --muted-foreground: oklch(0.749 0.031 356.6);
+  --accent: oklch(0.263 0.056 1.1);
+  --accent-foreground: oklch(0.945 0.015 1.6);
+  --destructive: oklch(0.758 0.145 29.0);
+  --border: oklch(1.000 0.000 89.9 / 12%);
+  --input: oklch(1.000 0.000 89.9 / 16%);
+  --ring: oklch(0.785 0.131 81.7);
+  --chart-1: oklch(0.785 0.131 81.7);
+  --chart-2: oklch(0.649 0.151 7.0);
+  --chart-3: oklch(0.815 0.101 182.6);
+  --chart-4: oklch(0.764 0.098 247.9);
+  --chart-5: oklch(0.792 0.087 336.7);
+  --sidebar: oklch(0.276 0.091 7.1);
+  --sidebar-foreground: oklch(0.978 0.005 67.8);
+  --sidebar-primary: oklch(0.785 0.131 81.7);
+  --sidebar-primary-foreground: oklch(0.207 0.051 6.0);
+  --sidebar-accent: oklch(0.321 0.112 6.3);
+  --sidebar-accent-foreground: oklch(0.978 0.005 67.8);
+  --sidebar-border: oklch(1.000 0.000 89.9 / 12%);
+  --sidebar-ring: oklch(0.785 0.131 81.7);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    color-scheme: dark;
+    --background: oklch(0.158 0.028 342.9);
+    --foreground: oklch(0.945 0.015 1.6);
+    --card: oklch(0.204 0.035 350.8);
+    --card-foreground: oklch(0.945 0.015 1.6);
+    --popover: oklch(0.204 0.035 350.8);
+    --popover-foreground: oklch(0.945 0.015 1.6);
+    --primary: oklch(0.785 0.131 81.7);
+    --primary-foreground: oklch(0.207 0.051 6.0);
+    --secondary: oklch(0.263 0.056 1.1);
+    --secondary-foreground: oklch(0.945 0.015 1.6);
+    --muted: oklch(0.234 0.041 356.9);
+    --muted-foreground: oklch(0.749 0.031 356.6);
+    --accent: oklch(0.263 0.056 1.1);
+    --accent-foreground: oklch(0.945 0.015 1.6);
+    --destructive: oklch(0.758 0.145 29.0);
+    --border: oklch(1.000 0.000 89.9 / 12%);
+    --input: oklch(1.000 0.000 89.9 / 16%);
+    --ring: oklch(0.785 0.131 81.7);
+    --chart-1: oklch(0.785 0.131 81.7);
+    --chart-2: oklch(0.649 0.151 7.0);
+    --chart-3: oklch(0.815 0.101 182.6);
+    --chart-4: oklch(0.764 0.098 247.9);
+    --chart-5: oklch(0.792 0.087 336.7);
+    --sidebar: oklch(0.276 0.091 7.1);
+    --sidebar-foreground: oklch(0.978 0.005 67.8);
+    --sidebar-primary: oklch(0.785 0.131 81.7);
+    --sidebar-primary-foreground: oklch(0.207 0.051 6.0);
+    --sidebar-accent: oklch(0.321 0.112 6.3);
+    --sidebar-accent-foreground: oklch(0.978 0.005 67.8);
+    --sidebar-border: oklch(1.000 0.000 89.9 / 12%);
+    --sidebar-ring: oklch(0.785 0.131 81.7);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* ---------- CyberSafe theme: maroon, gold and cream, shared with the landing page ---------- */
+.cs-theme {
+  font-family: 'Inter', 'Noto Sans Sinhala', 'Iskoola Pota', 'Nirmala UI', system-ui, sans-serif;
+}
+.cs-theme h1,
+.cs-theme h2,
+.cs-theme h3,
+.cs-theme .text-4xl {
+  font-family: 'Fraunces', 'Noto Sans Sinhala', 'Iskoola Pota', Georgia, serif;
+  letter-spacing: -0.01em;
+}
+.cs-theme h1,
+.cs-theme h2,
+.cs-theme h3 {
+  font-weight: 600;
+}
+.cs-theme .uppercase {
+  font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  font-weight: 500;
+}
+.cs-theme :focus-visible {
+  outline: 3px solid #e3b04b;
+  outline-offset: 2px;
+}
+
+/* Feature panels: the landing's wine-black "dark section" with a maroon glow, fine grid and gold edge. */
+.cs-panel {
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px) 0 0 / 56px 56px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px) 0 0 / 56px 56px,
+    radial-gradient(620px 420px at 84% 45%, rgba(122, 22, 51, 0.8), transparent 68%),
+    radial-gradient(360px 240px at 6% 0%, rgba(242, 182, 50, 0.08), transparent 60%),
+    linear-gradient(180deg, #0b0407 0%, #150810 100%) !important;
+  border: 1px solid rgba(227, 176, 75, 0.3);
+}
+
+/* Night study: the same palette, darkened. Rules are keyed to the exact colours the
+   dashboard uses, so every light surface, tint, border and text colour has a dark counterpart. */
+.cybersafe-dark {
+  color-scheme: dark;
+  background: #150810 !important;
+  color: #f0e2e6 !important;
+}
+.cybersafe-dark [class~="bg-white"] { background-color: #231019 !important; }
+.cybersafe-dark [class~="bg-[#def2f6]"] { background-color: #14323a !important; }
+.cybersafe-dark [class~="bg-[#e3eefa]"] { background-color: #16283a !important; }
+.cybersafe-dark [class~="bg-[#e3f4f0]"] { background-color: #153630 !important; }
+.cybersafe-dark [class~="bg-[#f0e6e9]"] { background-color: #3a1823 !important; }
+.cybersafe-dark [class~="bg-[#f1e4ee]"] { background-color: #33192f !important; }
+.cybersafe-dark [class~="bg-[#f5e4e8]"] { background-color: #3a1823 !important; }
+.cybersafe-dark [class~="bg-[#f5ecee]"] { background-color: #3a1823 !important; }
+.cybersafe-dark [class~="bg-[#faf0f2]"] { background-color: #3a1823 !important; }
+.cybersafe-dark [class~="bg-[#faf3f4]"] { background-color: #2d151e !important; }
+.cybersafe-dark [class~="bg-[#faf5f6]"] { background-color: #2d151e !important; }
+.cybersafe-dark [class~="bg-[#faf7f4]"] { background-color: #150810 !important; }
+.cybersafe-dark [class~="bg-[#fbe6e8]"] { background-color: #3d1a22 !important; }
+.cybersafe-dark [class~="bg-[#fbf0d6]"] { background-color: #3a2c12 !important; }
+.cybersafe-dark [class~="bg-[#fdeae6]"] { background-color: #3d1814 !important; }
+.cybersafe-dark [class~="bg-[#fdfaf9]"] { background-color: #2d151e !important; }
+.cybersafe-dark [class~="border-[#dccdd2]"] { border-color: #3d2630 !important; }
+.cybersafe-dark [class~="border-[#e3cdd3]"] { border-color: #3d2630 !important; }
+.cybersafe-dark [class~="border-[#e6d3d8]"] { border-color: #3d2630 !important; }
+.cybersafe-dark [class~="border-[#e6dcdf]"] { border-color: #3d2630 !important; }
+.cybersafe-dark [class~="border-[#eeb5ab]"] { border-color: #7a2b22 !important; }
+.cybersafe-dark [class~="border-[#f0e6e9]"] { border-color: #3d2630 !important; }
+.cybersafe-dark [class~="border-[#f1c8c1]"] { border-color: #7a2b22 !important; }
+.cybersafe-dark [class~="focus:border-[#7a1633]"]:focus { border-color: #e3b04b !important; }
+.cybersafe-dark [class~="hover:bg-[#efd6dc]"]:hover { background-color: #4a1f2c !important; }
+.cybersafe-dark [class~="hover:bg-[#faf0f2]"]:hover { background-color: #3a1823 !important; }
+.cybersafe-dark [class~="hover:bg-[#fdeae6]"]:hover { background-color: #3d1814 !important; }
+.cybersafe-dark [class~="hover:border-[#7a1633]"]:hover { border-color: #e3b04b !important; }
+.cybersafe-dark [class~="hover:border-[#c995a4]"]:hover { border-color: #8a4a5c !important; }
+.cybersafe-dark [class~="text-[#16665a]"] { color: #7fe0cf !important; }
+.cybersafe-dark [class~="text-[#1769b0]"] { color: #7fb8ee !important; }
+.cybersafe-dark [class~="text-[#1b7f99]"] { color: #7fd0e6 !important; }
+.cybersafe-dark [class~="text-[#1c1115]"] { color: #f6e9ec !important; }
+.cybersafe-dark [class~="text-[#2a0c14]"] { color: #f6e9ec !important; }
+.cybersafe-dark [class~="text-[#2a8f86]"] { color: #6fd8c8 !important; }
+.cybersafe-dark [class~="text-[#3d2a30]"] { color: #e6d3d8 !important; }
+.cybersafe-dark [class~="text-[#4a3a40]"] { color: #d9c3c9 !important; }
+.cybersafe-dark [class~="text-[#6b5a60]"] { color: #bfa6ae !important; }
+.cybersafe-dark [class~="text-[#7a1633]"] { color: #f2c466 !important; }
+.cybersafe-dark [class~="text-[#8a3d70]"] { color: #e0a6d0 !important; }
+.cybersafe-dark [class~="text-[#8a757b]"] { color: #a98f97 !important; }
+.cybersafe-dark [class~="text-[#8f2f1f]"] { color: #ffb0a2 !important; }
+.cybersafe-dark [class~="text-[#a8802a]"] { color: #e3b04b !important; }
+.cybersafe-dark [class~="text-[#a8939a]"] { color: #8d747c !important; }
+.cybersafe-dark [class~="text-[#b02a52]"] { color: #ff8fb0 !important; }
+.cybersafe-dark [class~="text-[#b3341f]"] { color: #ff9a8a !important; }
+.cybersafe-dark [class~="bg-[#f3dde2]/50"] { background-color: rgba(122, 22, 51, 0.3) !important; }
+.cybersafe-dark [class~="bg-[#f6e2b0]/45"] { background-color: rgba(227, 176, 75, 0.12) !important; }
+.cybersafe-dark input::placeholder,
+.cybersafe-dark textarea::placeholder {
+  color: #8d747c;
+}
+
+/* Gentle motion keeps the learning interface lively without distracting from study. */
+@media (prefers-reduced-motion: no-preference) {
+  .cybersafe-dashboard-motion > * {
+    animation: cybersafe-rise 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .cybersafe-dashboard-motion > *:nth-child(2) { animation-delay: 70ms; }
+  .cybersafe-dashboard-motion > *:nth-child(3) { animation-delay: 140ms; }
+  .cybersafe-dashboard-motion > *:nth-child(4) { animation-delay: 210ms; }
+
+  @keyframes cybersafe-rise {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+.cybersafe-card {
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.cybersafe-card:hover {
+  transform: translateY(-4px);
+  border-color: #7a1633;
+  box-shadow: 0 22px 44px -18px rgba(122, 22, 51, 0.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+/* ---------- Refined dashboard presentation (visual-only; behavior stays in the component) ---------- */
+.cs-dashboard-shell {
+  --cs-wine: #7a1633;
+  --cs-wine-deep: #4a0d20;
+  --cs-cream: #faf7f4;
+  --cs-gold: #e3b04b;
+  isolation: isolate;
+  background-color: var(--cs-cream);
+  background-image:
+    radial-gradient(ellipse at 86% 8%, rgba(227, 176, 75, 0.075), transparent 30rem),
+    linear-gradient(180deg, #fcf9f6 0%, #faf7f4 48%, #f8f3f1 100%);
+}
+
+.cs-dashboard-backdrop > div:last-child {
+  opacity: 0.014 !important;
+  background-size: 56px 56px !important;
+}
+
+.cs-dashboard-sidebar {
+  background: linear-gradient(180deg, #781631 0%, #68132d 58%, #5b1028 100%) !important;
+  box-shadow: 8px 0 28px rgba(42, 7, 16, 0.12) !important;
+}
+
+.cs-dashboard-sidebar nav button {
+  min-height: 46px;
+  border-radius: 12px;
+  letter-spacing: 0.005em;
+}
+
+.cs-dashboard-sidebar nav button:focus-visible,
+.cs-dashboard-shell button:focus-visible,
+.cs-dashboard-shell a:focus-visible {
+  outline: 3px solid #e3b04b;
+  outline-offset: 3px;
+}
+
+.cs-dashboard-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 25;
+  min-height: 68px;
+  background: rgba(122, 22, 51, 0.97) !important;
+  border-bottom-color: rgba(227, 176, 75, 0.24) !important;
+  box-shadow: 0 8px 24px rgba(42, 7, 16, 0.12) !important;
+  backdrop-filter: blur(14px);
+}
+
+.cs-dashboard-watch {
+  position: relative;
+  z-index: 10;
+  min-height: 38px;
+  background: #4a0d20 !important;
+  border-bottom-color: rgba(227, 176, 75, 0.3) !important;
+}
+
+.cs-dashboard-watch .cs-marquee {
+  animation-duration: 48s !important;
+  font-size: 11px;
+  letter-spacing: 0.015em;
+}
+
+.cs-dashboard-main > section {
+  width: min(100%, 1420px);
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.cs-dashboard-main h1 {
+  line-height: 1.12;
+}
+
+.cs-dashboard-main article,
+.cs-dashboard-main [class*="rounded-2xl"][class*="border"] {
+  border-color: #e8dce0;
+}
+
+.cs-dashboard-main article {
+  border-radius: 16px;
+  box-shadow: 0 2px 7px rgba(74, 13, 32, 0.025);
+}
+
+.cs-dashboard-main article:hover {
+  box-shadow: 0 12px 28px rgba(74, 13, 32, 0.09);
+}
+
+.cs-dashboard-main textarea,
+.cs-dashboard-main input {
+  border-radius: 14px;
+  line-height: 1.65;
+}
+
+.cs-dashboard-main button {
+  transition-timing-function: cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+/* Calm, spacious lesson dialog with clear bilingual hierarchy. */
+.cs-learning-dialog {
+  background: rgba(35, 8, 17, 0.56) !important;
+  backdrop-filter: blur(8px) saturate(0.85);
+}
+
+.cs-learning-card {
+  width: min(100%, 780px) !important;
+  max-height: min(92dvh, 940px) !important;
+  padding: clamp(1.1rem, 3vw, 2.15rem) !important;
+  border: 1px solid rgba(122, 22, 51, 0.13) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 28px 90px rgba(35, 8, 17, 0.28) !important;
+  scrollbar-color: #c995a4 #faf3f4;
+  scrollbar-width: thin;
+}
+
+.cs-learning-card > div:first-child {
+  position: sticky;
+  top: calc(-1 * clamp(1.1rem, 3vw, 2.15rem));
+  z-index: 4;
+  margin: calc(-1 * clamp(1.1rem, 3vw, 2.15rem)) calc(-1 * clamp(1.1rem, 3vw, 2.15rem)) 0;
+  padding: clamp(1.1rem, 3vw, 2.15rem) clamp(1.1rem, 3vw, 2.15rem) 1rem;
+  border-bottom: 1px solid #f0e6e9;
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(10px);
+}
+
+.cs-learning-card h2,
+.cs-learning-card h3 {
+  color: #2a0c14;
+}
+
+.cs-learning-card [class~="text-lg"] {
+  font-size: 1.1rem;
+  line-height: 1.75;
+}
+
+.cs-learning-card [class~="text-sm"] {
+  line-height: 1.7;
+}
+
+.cs-learning-card [class~="text-[11px]"] {
+  line-height: 1.7;
+}
+
+.cs-learning-card [class~="bg-white"][class~="p-3"] {
+  border: 1px solid #f0e6e9;
+  border-radius: 14px;
+}
+
+.cs-learning-card button[class*="rounded-xl"][class*="border"] {
+  min-height: 56px;
+  border-radius: 14px;
+  padding: 0.9rem 1rem;
+  line-height: 1.65;
+}
+
+.cs-learning-card button[class*="rounded-xl"][class*="border"]:not(:disabled):hover {
+  border-color: #b9798b;
+  box-shadow: 0 3px 12px rgba(122, 22, 51, 0.06);
+}
+
+.cs-learning-card button[class*="rounded-md"][class*="bg-[#7a1633]"] {
+  min-height: 48px;
+  border-radius: 12px;
+  font-weight: 700;
+  box-shadow: 0 5px 14px rgba(122, 22, 51, 0.14);
+}
+
+.cs-learning-card [class~="bg-[#faf3f4]"] {
+  border-color: #eadde1;
+}
+
+/* Sinhala-first text benefits from generous line height and native-script typography. */
+.cs-dashboard-shell:lang(si) {
+  font-family: 'Noto Sans Sinhala', 'Inter', 'Iskoola Pota', 'Nirmala UI', sans-serif;
+}
+
+.cs-dashboard-shell:lang(si) h1,
+.cs-dashboard-shell:lang(si) h2,
+.cs-dashboard-shell:lang(si) h3,
+.cs-dashboard-shell:lang(si) .cs-learning-card {
+  font-family: 'Noto Sans Sinhala', 'Inter', 'Iskoola Pota', 'Nirmala UI', sans-serif;
+  letter-spacing: 0;
+  line-height: 1.75;
+}
+
+.cs-dashboard-shell:lang(si) .cs-learning-card [class~="text-[11px]"],
+.cs-dashboard-shell:lang(si) .cs-learning-card [class~="text-xs"] {
+  line-height: 1.85;
+}
+
+@media (max-width: 640px) {
+  .cs-dashboard-main {
+    padding-inline: 1rem !important;
+  }
+
+  .cs-dashboard-topbar {
+    min-height: 60px;
+  }
+
+  .cs-learning-dialog {
+    align-items: flex-end !important;
+    padding: 0.5rem !important;
+  }
+
+  .cs-learning-card {
+    width: 100% !important;
+    max-height: 94dvh !important;
+    border-radius: 22px 22px 12px 12px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-dashboard-watch .cs-marquee {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+.cybersafe-dark .cs-learning-card > div:first-child {
+  background: rgba(35, 16, 25, 0.97);
+  border-bottom-color: #3d2630;
+}
+
+.cybersafe-dark .cs-learning-card [class~="bg-white"][class~="p-3"] {
+  border-color: #3d2630;
+}
+
+/* ======================================================================
+   Professional polish — styling only. No colours, markup or logic changed.
+   Append at the very END of globals.css.
+   ====================================================================== */
+
+   .cs-dashboard-shell { overflow-x: clip; }
+
+   /* ---- Sidebar: clear brand zone, calmer nav, no sliding hover ---- */
+   .cs-dashboard-sidebar { padding: 1.75rem 1rem 1.25rem !important; }
+   .cs-dashboard-sidebar > div:first-child {
+     margin-bottom: 1.5rem !important;
+     padding: 0 0.5rem 1.4rem;
+     border-bottom: 1px solid rgba(227, 176, 75, 0.2);
+   }
+   .cs-dashboard-sidebar nav { gap: 4px !important; }
+   .cs-dashboard-sidebar nav button {
+     min-height: 44px;
+     padding: 0 0.85rem !important;
+     border-radius: 10px !important;
+     font-size: 13.5px !important;
+     translate: none !important;
+   }
+   .cs-dashboard-sidebar nav button[class*="bg-[#faf7f4]"] { box-shadow: 0 1px 2px rgba(42, 7, 16, 0.18), 0 4px 12px rgba(42, 7, 16, 0.12) !important; }
+   .cs-dashboard-sidebar > div.mt-auto {
+     border-radius: 14px !important;
+     padding: 1rem !important;
+   }
+   .cs-dashboard-sidebar > p:last-child { margin-top: 1rem !important; text-align: center; }
+   
+   @media (min-width: 1024px) {
+     .cs-dashboard-sidebar {
+       position: sticky !important;
+       top: 0;
+       align-self: flex-start;
+       height: 100vh;
+       overflow-y: auto;
+     }
+   }
+   
+   /* ---- Top bar + ticker read as ONE slim header ---- */
+   .cs-dashboard-topbar {
+     min-height: 60px !important;
+     padding-top: 0.55rem !important;
+     padding-bottom: 0.55rem !important;
+     border-bottom: 1px solid rgba(227, 176, 75, 0.16) !important;
+     box-shadow: none !important;
+   }
+   .cs-dashboard-topbar button {
+     height: 36px;
+     min-width: 36px;
+     border-radius: 10px !important;
+     font-size: 12px;
+     line-height: 1;
+   }
+   .cs-dashboard-watch {
+     min-height: 34px !important;
+     padding-top: 0.4rem !important;
+     padding-bottom: 0.4rem !important;
+     border-bottom: 0 !important;
+     box-shadow: 0 6px 18px -10px rgba(42, 7, 16, 0.45);
+   }
+   .cs-dashboard-watch .cs-marquee { font-size: 11.5px !important; font-weight: 500; }
+   .cs-dashboard-watch .uppercase { font-size: 10px; font-weight: 700; letter-spacing: 0.16em !important; }
+   
+   /* ---- Page rhythm and typography ---- */
+   .cs-dashboard-main { padding-bottom: 5.5rem; }
+   .cs-dashboard-main > section { margin-top: 2.5rem !important; }
+   .cs-dashboard-main > section + section { margin-top: 2.75rem !important; }
+   .cs-dashboard-main h1 {
+     font-size: clamp(2rem, 1.4rem + 1.8vw, 2.85rem) !important;
+     line-height: 1.12 !important;
+     letter-spacing: -0.028em !important;
+     font-weight: 700;
+   }
+   .cs-dashboard-main h2 {
+     letter-spacing: -0.012em !important;
+     line-height: 1.25;
+   }
+   .cs-dashboard-main [class*="tracking-[0.14em]"],
+   .cs-dashboard-main [class*="tracking-[0.18em]"] {
+     font-size: 10.5px !important;
+     font-weight: 600 !important;
+     letter-spacing: 0.13em !important;
+   }
+   .cs-dashboard-main p { text-wrap: pretty; }
+   .cs-dashboard-main h1, .cs-dashboard-main h2 { text-wrap: balance; }
+   
+   /* ---- One consistent card system ---- */
+   .cs-dashboard-main [class*="rounded-2xl"],
+   .cs-dashboard-main article { border-radius: 16px !important; }
+   .cs-dashboard-main [class*="rounded-2xl"][class*="bg-white"],
+   .cs-dashboard-main article {
+     border-color: #eadfe3 !important;
+     box-shadow: 0 1px 2px rgba(74, 13, 32, 0.04), 0 6px 18px -8px rgba(74, 13, 32, 0.08) !important;
+   }
+   .cs-dashboard-main article { padding: 1.15rem !important; }
+   .cs-dashboard-main article:hover {
+     border-color: #7a1633 !important;
+     box-shadow: 0 2px 4px rgba(74, 13, 32, 0.05), 0 16px 32px -12px rgba(74, 13, 32, 0.18) !important;
+   }
+   .cs-dashboard-main .cs-panel {
+     border-radius: 18px !important;
+     box-shadow: 0 1px 2px rgba(42, 7, 16, 0.2), 0 18px 40px -16px rgba(42, 7, 16, 0.38) !important;
+   }
+   .cs-dashboard-main [class*="rounded-2xl"][class*="p-6"],
+   .cs-dashboard-main [class*="rounded-2xl"][class*="p-5"] { padding: 1.5rem; }
+   
+   /* Streak card: spread its content instead of leaving a void */
+   .cs-dashboard-main [class*="shadow-[0_8px_24px_rgba(122,22,51,0.05)]"] {
+     display: flex;
+     flex-direction: column;
+     justify-content: space-between;
+     gap: 1.25rem;
+   }
+   
+   /* Small pills and progress tracks: crisper */
+   .cs-dashboard-main [class*="rounded-full"][class*="text-[11px]"],
+   .cs-dashboard-main [class*="rounded-full"][class*="text-[10px]"] { padding-inline: 0.65rem; font-weight: 600; }
+   .cs-dashboard-main [class*="h-1.5"][class*="rounded-full"],
+   .cs-dashboard-main [class*="h-2"][class*="rounded-full"] { height: 6px; }
+   
+   /* Forms and primary actions */
+   .cs-dashboard-main textarea { padding: 1rem 1.1rem; min-height: 112px; }
+   .cs-dashboard-main button[class*="rounded-md"][class*="bg-[#e3b04b]"],
+   .cs-dashboard-main button[class*="bg-[#7a1633]"][class*="rounded"] { font-weight: 600; letter-spacing: 0.005em; }
+   .cs-dashboard-main button:not(:disabled):active { translate: 0 1px; }
+   
+   /* ---- Chat panel + button ---- */
+   .cs-dashboard-shell ~ aside,
+   body > aside[class*="bottom-24"],
+   aside[class*="bottom-24"] {
+     border-radius: 18px !important;
+     border-color: #eadfe3 !important;
+     box-shadow: 0 2px 6px rgba(42, 7, 16, 0.08), 0 24px 56px -12px rgba(42, 7, 16, 0.32) !important;
+   }
+   
+   /* ---- Learning dialog: tighter, more editorial ---- */
+   .cs-learning-card { border-radius: 20px !important; }
+   .cs-learning-card h2 { letter-spacing: -0.012em !important; line-height: 1.2; }
+   .cs-learning-card [class*="tracking-[0.14em]"],
+   .cs-learning-card [class*="tracking-[0.18em]"] {
+     font-size: 10.5px !important;
+     font-weight: 600 !important;
+     letter-spacing: 0.13em !important;
+   }
+   .cs-learning-card button[class*="rounded-xl"][class*="border"] {
+     border-radius: 12px !important;
+     transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+   }
+   .cs-learning-card button[class*="rounded-xl"][class*="border"]:not(:disabled):hover {
+     box-shadow: 0 6px 16px -8px rgba(74, 13, 32, 0.25);
+   }
+   .cs-learning-card [class*="rounded-full"][class*="size-"] { box-shadow: 0 2px 6px rgba(74, 13, 32, 0.2); }
+   
+   /* ---- Mobile ---- */
+   @media (max-width: 640px) {
+     .cs-dashboard-main { padding-bottom: 6rem; }
+     .cs-dashboard-main > section { margin-top: 1.75rem !important; }
+     .cs-dashboard-main article { padding: 1rem !important; }
+     .cs-learning-card { border-radius: 16px !important; }
+   }

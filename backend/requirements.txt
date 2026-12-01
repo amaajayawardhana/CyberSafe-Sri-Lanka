@@ -1,0 +1,6 @@
+Flask>=3.0,<4.0
+joblib>=1.3,<2.0
+# The saved scam_classifier.joblib was created with scikit-learn 1.6.x; keep the same series so it loads cleanly.
+scikit-learn>=1.6,<1.7
+# Reads GEMINI_API_KEY (and other settings) from backend/.env.
+python-dotenv>=1.0,<2.0

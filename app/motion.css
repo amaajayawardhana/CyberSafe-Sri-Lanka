@@ -1,0 +1,146 @@
+/* =====================================================================
+   Dashboard visuals + motion, shared with the landing page.
+   Everything is keyed to existing markup (roles, aria-labels, class tokens), so the
+   only JSX changes needed are the ticker and the two <ThreatStream /> graphics.
+   ===================================================================== */
+
+/* ---- Sidebar: Lotus Tower line art, stays in view while you scroll ---- */
+.cs-theme aside:has(nav[aria-label="Main navigation"]) {
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20200%20600'%3E%3Cg%20fill='rgba(227,176,75,.07)'%20stroke='rgba(232,195,106,.55)'%20stroke-width='1.6'%20stroke-linejoin='round'%3E%3Cellipse%20cx='100'%20cy='564'%20rx='80'%20ry='22'%20fill='none'%20opacity='.5'/%3E%3Cellipse%20cx='100'%20cy='557'%20rx='72'%20ry='19'%20fill='none'%20opacity='.75'/%3E%3Cellipse%20cx='100'%20cy='550'%20rx='54'%20ry='13'/%3E%3Cpath%20d='M92%20334H108L112%20548H88Z'/%3E%3Cpath%20d='M82%20298Q100%20312%20118%20298L114%20334Q100%20342%2086%20334Z'/%3E%3Cpath%20d='M88%20176C76%20186%2070%20214%2071%20240C72%20268%2084%20290%20100%20298C116%20290%20128%20268%20129%20240C130%20214%20124%20186%20112%20176Z'/%3E%3Cpath%20d='M100%20298C90%20262%2090%20218%20100%20178C110%20218%20110%20262%20100%20298Z'%20fill='none'%20stroke-width='1'%20opacity='.8'/%3E%3Cpath%20d='M100%20298C80%20282%2070%20244%2074%20204C86%20218%2094%20254%20100%20298Z'%20fill='none'%20stroke-width='1'%20opacity='.7'/%3E%3Cpath%20d='M100%20298C120%20282%20130%20244%20126%20204C114%20218%20106%20254%20100%20298Z'%20fill='none'%20stroke-width='1'%20opacity='.7'/%3E%3Cpath%20d='M93%20150H107L110%20158H90Z'/%3E%3Cpath%20d='M90%20158H110L112%20176H88Z'/%3E%3C/g%3E%3Cpath%20d='M98.8%20150L99.3%2014L100%204L100.7%2014L101.2%20150Z'%20fill='rgba(246,220,154,.75)'/%3E%3Ccircle%20cx='100'%20cy='4'%20r='2.6'%20fill='%23ff5a5a'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-position: 56px 300px;
+  background-size: 120px auto;
+}
+
+/* ---- Feature panels: a slow gold scan band ---- */
+.cs-panel { position: relative; overflow: hidden; isolation: isolate; }
+.cs-panel::before {
+  content: ''; position: absolute; inset: 0 0 auto 0; height: 45%; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgba(227, 176, 75, 0.09), transparent);
+  transform: translateY(-110%);
+}
+
+/* ---- Threat-stream graphic (used inside the panels) ---- */
+.cs-stream { container-type: inline-size; }
+.cs-pkt { position: absolute; left: 0; height: 6px; width: 24px; border-radius: 9999px; }
+.cs-safe { background: #e3b04b; box-shadow: 0 0 10px #e3b04b; }
+.cs-threat { background: #ff5a5a; box-shadow: 0 0 10px #ff5a5a; }
+
+/* ---- Static polish ---- */
+.cs-theme main h1 > span { background: linear-gradient(#e3b04b, #e3b04b) no-repeat 0 94% / 100% 3px; }
+.cs-theme nav[aria-label="Main navigation"] button[class~="bg-[#faf7f4]"] { position: relative; }
+.cs-theme nav[aria-label="Main navigation"] button[class~="bg-[#faf7f4]"]::before {
+  content: ''; position: absolute; left: -20px; top: 22%; bottom: 22%; width: 4px; border-radius: 0 4px 4px 0; background: #e3b04b;
+}
+.cs-theme main button[class~="bg-[#e3b04b]"] { position: relative; overflow: hidden; }
+.cs-theme main button[class~="bg-[#e3b04b]"]::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; transform: translateX(-120%);
+  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.55) 50%, transparent 65%);
+}
+.cs-theme main button[class~="bg-[#e3b04b]"]:hover::after { transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); transform: translateX(120%); }
+.cs-theme button.fixed[aria-label$="assistant"]::after {
+  content: ''; position: absolute; inset: -6px; border-radius: 9999px; pointer-events: none; border: 2px solid rgba(227, 176, 75, 0.6); opacity: 0;
+}
+.cs-theme [role="dialog"] [class~="size-16"] { position: relative; }
+.cs-theme [role="dialog"] [class~="size-16"]::after {
+  content: ''; position: absolute; inset: -4px; border-radius: 9999px; border: 2px solid #2fa595; opacity: 0; pointer-events: none;
+}
+
+/* Cards lift on hover like the landing's learning-path cards (uses the `translate` property, so it never fights the entrance animations). */
+.cs-theme main div[class~="rounded-2xl"][class~="bg-white"]:not(:has(textarea, input)),
+.cs-theme main div[class~="rounded-2xl"][class~="bg-[#faf0f2]"] {
+  transition: translate 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.3s, border-color 0.3s;
+}
+.cs-theme main div[class~="rounded-2xl"][class~="bg-white"]:not(:has(textarea, input)):hover,
+.cs-theme main div[class~="rounded-2xl"][class~="bg-[#faf0f2]"]:hover {
+  translate: 0 -4px; border-color: #7a1633; box-shadow: 0 22px 44px -18px rgba(122, 22, 51, 0.28);
+}
+.cybersafe-dark main div[class~="rounded-2xl"][class~="bg-white"]:hover { border-color: #e3b04b !important; }
+
+/* ---- Motion (switched off automatically for people who prefer reduced motion) ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .cs-panel::before { animation: cs-scan 7s linear infinite; }
+  .cs-safe { animation: cs-pass 12s linear infinite; }
+  .cs-threat { animation: cs-block 9s linear infinite; }
+  .cs-glow { animation: cs-glow 3.2s ease-in-out infinite; }
+  .cs-ping { animation: cs-ping 4s ease-out infinite; }
+  .cs-marquee { animation: cs-marquee 46s linear infinite; }
+  .cs-marquee:hover { animation-play-state: paused; }
+
+  .cs-theme header [class~="bg-[#2fa595]"] { animation: cs-live 2.2s ease-out infinite; }
+  .cs-theme main h1 > span { animation: cs-underline 1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.6s both; }
+  .cs-theme nav[aria-label="Main navigation"] button[class~="bg-[#faf7f4]"]::before { animation: cs-edge 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .cs-theme button.fixed[aria-label$="assistant"]::after { animation: cs-ring 2.6s ease-out infinite; }
+  .cs-theme [role="dialog"] [class~="size-16"]::after { animation: cs-ring 1.8s ease-out 2; }
+
+  .cs-theme aside.bottom-24 { transform-origin: bottom right; animation: cs-pop 0.28s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .cs-theme aside.bottom-24 [class*="overflow-y-auto"] > * { animation: cs-msg 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .cs-theme [role="dialog"] { animation: cs-fade 0.25s ease both; }
+  .cs-theme [role="dialog"] > div { animation: cs-pop 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .cs-theme [role="status"], .cs-theme [role="alert"] { animation: cs-pop 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+  /* progress bars fill in, streak segments pop in one after another */
+  .cs-theme [class~="h-full"][class~="rounded-full"][class~="bg-[#7a1633]"],
+  .cs-theme [class~="w-[68%]"][class~="rounded-full"] { transform-origin: left center; animation: cs-grow 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both; }
+  .cs-theme span[class~="h-1.5"][class~="flex-1"] { animation: cs-seg 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .cs-theme span[class~="h-1.5"][class~="flex-1"]:nth-child(1) { animation-delay: 0.3s; }
+  .cs-theme span[class~="h-1.5"][class~="flex-1"]:nth-child(2) { animation-delay: 0.4s; }
+  .cs-theme span[class~="h-1.5"][class~="flex-1"]:nth-child(3) { animation-delay: 0.5s; }
+  .cs-theme span[class~="h-1.5"][class~="flex-1"]:nth-child(4) { animation-delay: 0.6s; }
+  .cs-theme span[class~="h-1.5"][class~="flex-1"]:nth-child(5) { animation-delay: 0.7s; }
+  .cs-theme span[class~="h-1.5"][class~="flex-1"]:nth-child(6) { animation-delay: 0.8s; }
+  .cs-theme span[class~="h-1.5"][class~="flex-1"]:nth-child(7) { animation-delay: 0.9s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cs-safe, .cs-threat { display: none; }
+}
+
+/* Scroll-reveal for cards, driven by scroll position (no JavaScript). Browsers without
+   scroll-driven animations simply show the cards normally. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .cs-theme main .grid > :is(article, div[class~="rounded-2xl"]) {
+      view-timeline: --cs-card block;
+      animation: cs-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 42%;
+    }
+    .cs-theme main .grid > :is(article, div[class~="rounded-2xl"]):nth-child(3n + 2) { animation-range: entry 6% entry 48%; }
+    .cs-theme main .grid > :is(article, div[class~="rounded-2xl"]):nth-child(3n + 3) { animation-range: entry 12% entry 54%; }
+    .cs-theme main .grid > :is(article, div[class~="rounded-2xl"]) [class~="h-full"][class~="rounded-full"][class~="bg-[#7a1633]"] {
+      animation: cs-grow linear both; animation-timeline: --cs-card; animation-range: entry 35% entry 100%;
+    }
+  }
+}
+
+@keyframes cs-reveal { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+@keyframes cs-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes cs-seg { from { opacity: 0; transform: scaleY(0.2); } to { opacity: 1; transform: none; } }
+@keyframes cs-pop { from { opacity: 0; transform: translateY(12px) scale(0.96); } to { opacity: 1; transform: none; } }
+@keyframes cs-msg { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes cs-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes cs-ring { 0% { transform: scale(0.8); opacity: 0.8; } 100% { transform: scale(1.5); opacity: 0; } }
+@keyframes cs-ping { 0% { transform: scale(0.2); opacity: 0.6; } 100% { transform: scale(1); opacity: 0; } }
+@keyframes cs-glow { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+@keyframes cs-scan { from { transform: translateY(-110%); } to { transform: translateY(260%); } }
+@keyframes cs-marquee { to { transform: translateX(-50%); } }
+@keyframes cs-live { 0% { box-shadow: 0 0 0 0 rgba(47, 165, 149, 0.6); } 70%, 100% { box-shadow: 0 0 0 7px rgba(47, 165, 149, 0); } }
+@keyframes cs-underline { from { background-size: 0% 3px; } to { background-size: 100% 3px; } }
+@keyframes cs-edge { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes cs-pass {
+  0% { transform: translateX(-10cqw); opacity: 0; background: #e3b04b; box-shadow: 0 0 10px #e3b04b; }
+  6% { opacity: 1; }
+  46% { background: #e3b04b; box-shadow: 0 0 10px #e3b04b; }
+  54% { background: #5ee0d0; box-shadow: 0 0 12px #5ee0d0; }
+  94% { opacity: 1; }
+  100% { transform: translateX(104cqw); opacity: 0; background: #5ee0d0; box-shadow: 0 0 12px #5ee0d0; }
+}
+@keyframes cs-block {
+  0% { transform: translateX(-10cqw) scale(1); opacity: 0; }
+  6% { opacity: 1; }
+  46% { transform: translateX(calc(47cqw - 12px)) scale(1); opacity: 1; }
+  50% { transform: translateX(calc(49cqw - 12px)) scale(2.4, 1.8); opacity: 1; }
+  56% { transform: translateX(calc(50cqw - 12px)) scale(0.1); opacity: 0; }
+  100% { transform: translateX(calc(50cqw - 12px)) scale(0.1); opacity: 0; }
+}

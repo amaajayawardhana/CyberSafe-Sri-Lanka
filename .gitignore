@@ -13,4 +13,19 @@ __v0_jsx-dev-runtime.ts
 # Common ignores
 node_modules
 .next/
-.DS_Store
+.DS_Store.env
+.env.*
+!.env.example
+node_modules/
+.next/
+__pycache__/
+*.pyc
+*.sqlite3
+*.tsbuildinfo
+.env
+**/.env
+*.sqlite3
+__pycache__/
+*.pyc
+.next/
+node_modules/
