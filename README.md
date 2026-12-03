@@ -4,7 +4,7 @@
 
 CyberSafe Sri Lanka is an MSc Information Technology research project developed at **UWE Bristol**. It brings together practical cybersecurity lessons, Sinhala and English learning content, local scam scenarios, interactive quizzes and explainable learning guidance.
 
-**[🌐 Explore the live website](https://cyber-safe-sri-lanka-88uz.vercel.app)**
+**[🌐 View live website](https://cyber-safe-sri-lanka-88uz.vercel.app)** · **[💻 View source code](https://github.com/amaajayawardhana/CyberSafe-Sri-Lanka)**
 
 > **Research prototype:** This platform is designed for learning and research, not as a professional fraud-detection or banking-security service. Please use fictional examples only. Never enter real passwords, OTPs, banking information or other sensitive personal details.
 
@@ -14,7 +14,9 @@ Many people understand basic online safety advice but still find it difficult to
 
 The main research focus is **explainable, concept-specific adaptive practice**: identifying concepts a learner struggles with, providing understandable feedback and investigating whether targeted practice offers benefits over a fixed learning pathway. The evaluation remains a research objective; no participant-study results are claimed here.
 
-## Screenshots
+## Project screenshots
+
+Screenshots below show the learner interface and example features. Images use a demo account and illustrative scenarios.
 
 ### 1. Learning dashboard
 
@@ -70,25 +72,7 @@ The machine-learning demonstration classifies example messages as likely scam or
 | Prototype data storage | SQLite |
 | Deployment | Vercel (website), Render (backend) |
 
-## How the system works
-
-```text
-Learner (web browser)
-        |
-        v
-Next.js / React frontend (Vercel)
-        |
-        v
-Flask API (Render)
-   |            |                  |
-   v            v                  v
-SQLite      Scam classifier     Gemini API
-(progress)  (example messages) (learning assistant)
-```
-
-The quiz and learning-guidance code uses topic and concept tags to record performance. The backend supports account access, stored progress and the two AI-related supporting features.
-
-## Run locally (Windows / Visual Studio Code)
+## Getting started locally (Windows / Visual Studio Code)
 
 ### Requirements
 
@@ -192,7 +176,7 @@ README.md                    Project introduction and setup instructions
 
 **Research question:** Can explainable, concept-specific adaptive cybersecurity practice improve immediate cybersecurity knowledge and scam-recognition performance compared with a non-adaptive practice pathway among non-technical adults in Sri Lanka?
 
-The proposed study considers pre/post knowledge tests, scam-identification tasks, usability using the System Usability Scale (SUS), and participant feedback. A fixed-sequence non-adaptive comparison, study instruments, ethical approval and pilot testing must be established as required before drawing research conclusions.
+The planned evaluation includes pre/post knowledge tests, scam-identification tasks, System Usability Scale (SUS) usability feedback, and short participant feedback. The non-adaptive comparison condition and study instruments require validation, and research conclusions must wait until appropriate ethics approval and participant testing.
 
 **The screenshot examples demonstrate interface functionality, not evidence of measured learning effectiveness.**
 
