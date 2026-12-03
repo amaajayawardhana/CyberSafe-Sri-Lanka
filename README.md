@@ -4,7 +4,7 @@
 
 CyberSafe Sri Lanka is an MSc Information Technology research project developed at **UWE Bristol**. It brings together practical cybersecurity lessons, Sinhala and English learning content, local scam scenarios, interactive quizzes and explainable learning guidance.
 
-**[🌐 View live website](https://cyber-safe-sri-lanka-88uz.vercel.app)** · **[💻 View source code](https://github.com/amaajayawardhana/CyberSafe-Sri-Lanka)**
+**[🌐 View live website](https://cyber-safe-sri-lanka-88uz.vercel.app)** ·
 
 > **Research prototype:** This platform is designed for learning and research, not as a professional fraud-detection or banking-security service. Please use fictional examples only. Never enter real passwords, OTPs, banking information or other sensitive personal details.
 
@@ -34,7 +34,7 @@ The platform organises cybersecurity learning into six practical topics, each wi
 
 After a quiz, learners can see their score, the concepts they found difficult, and an explanation of the recommended support or challenge pathway. The screenshot shows illustrative learner performance, not research findings.
 
-<img src="screenshots/03-adaptive-learning-feedback.jpeg" alt="Online scams quiz result identifying weak concepts and explaining an adaptive support recommendation" width="490" />
+<img src="screenshots/03-adaptive-learning-feedback.jpg" alt="Online scams quiz result identifying weak concepts and explaining an adaptive support recommendation" width="490" />
 
 ### 4. CyberSafe Help Assistant
 
